@@ -5,7 +5,108 @@ import java.util.Scanner;
 // JANGAN ubah nama class `WarehouseStack` dan signature `public static void run(Scanner scanner)`.
 public class WarehouseStack {
 
-    // TODO: Definisikan Node/Class Kontainer (mis. kodeKontainer, namaBarang, beratKg) dan top stack
+    // Node/Kontainer pada stack (linked list)
+    private static class Kontainer {
+        String kodeKontainer;
+        String namaBarang;
+        double beratKg;
+        Kontainer next; // kontainer di bawahnya
+
+        Kontainer(String kodeKontainer, String namaBarang, double beratKg) {
+            this.kodeKontainer = kodeKontainer;
+            this.namaBarang = namaBarang;
+            this.beratKg = beratKg;
+            this.next = null;
+        }
+
+        @Override
+        public String toString() {
+            return String.format("Kode: %s | Barang: %s | Berat: %.0f kg",
+                    kodeKontainer, namaBarang, beratKg);
+        }
+    }
+
+    // Puncak tumpukan dan jumlah elemen
+    private static Kontainer top = null;
+    private static int size = 0;
+
+    // Push: letakkan kontainer baru di puncak tumpukan - O(1)
+    private static void push(String kode, String nama, double berat) {
+        Kontainer baru = new Kontainer(kode, nama, berat);
+        baru.next = top;
+        top = baru;
+        size++;
+    }
+
+    // Pop: ambil kontainer teratas, mengembalikan null jika kosong - O(1)
+    private static Kontainer pop() {
+        if (isEmpty()) {
+            return null;
+        }
+        Kontainer diambil = top;
+        top = top.next;
+        diambil.next = null;
+        size--;
+        return diambil;
+    }
+
+    // Peek: lihat kontainer teratas tanpa mengambilnya - O(1)
+    private static Kontainer peek() {
+        return top;
+    }
+
+    private static boolean isEmpty() {
+        return top == null;
+    }
+
+    // Tampilkan seluruh isi stack dari atas ke bawah
+    private static void tampilkanSemua() {
+        if (isEmpty()) {
+            System.out.println("Tumpukan kosong.");
+            return;
+        }
+        System.out.println("Isi tumpukan (atas -> bawah), total " + size + " kontainer:");
+        Kontainer current = top;
+        int posisi = 1;
+        double totalBerat = 0;
+        while (current != null) {
+            String label = (current == top) ? " <- TOP" : "";
+            System.out.println(posisi + ". " + current + label);
+            totalBerat += current.beratKg;
+            current = current.next;
+            posisi++;
+        }
+        System.out.printf("Total berat tumpukan: %.0f kg%n", totalBerat);
+    }
+
+    // Membaca string tidak kosong
+    private static String bacaTeks(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String teks = scanner.nextLine().trim();
+            if (!teks.isEmpty()) {
+                return teks;
+            }
+            System.out.println("[!] Input tidak boleh kosong.");
+        }
+    }
+
+    // Membaca berat (angka > 0), menerima koma atau titik sebagai pemisah desimal
+    private static double bacaBerat(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String teks = scanner.nextLine().trim().replace(',', '.');
+            try {
+                double berat = Double.parseDouble(teks);
+                if (berat > 0 && !Double.isInfinite(berat)) {
+                    return berat;
+                }
+                System.out.println("[!] Berat harus lebih besar dari 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("[!] Berat harus berupa angka (contoh: 25.5).");
+            }
+        }
+    }
 
     public static void run(Scanner scanner) {
         boolean back = false;
@@ -20,21 +121,36 @@ public class WarehouseStack {
 
             String input = scanner.nextLine().trim();
             switch (input) {
-                case "1":
-                    // TODO: Minta input data kontainer lalu panggil method push()
-                    System.out.println("[TODO] Fitur Push kontainer belum diimplementasikan.");
+                case "1": {
+                    String kode = bacaTeks(scanner, "Kode kontainer : ");
+                    String nama = bacaTeks(scanner, "Nama barang    : ");
+                    double berat = bacaBerat(scanner, "Berat (kg)     : ");
+                    push(kode, nama, berat);
+                    System.out.println("[OK] Kontainer " + kode + " ditambahkan ke puncak tumpukan.");
                     break;
-                case "2":
-                    // TODO: Panggil method pop() dan tampilkan kontainer yang diambil
-                    System.out.println("[TODO] Fitur Pop kontainer belum diimplementasikan.");
+                }
+                case "2": {
+                    Kontainer diambil = pop();
+                    if (diambil == null) {
+                        System.out.println("[!] Tumpukan kosong, tidak ada kontainer yang bisa diambil.");
+                    } else {
+                        System.out.println("[OK] Kontainer diambil:");
+                        System.out.println(diambil);
+                    }
                     break;
-                case "3":
-                    // TODO: Panggil method peek() dan tampilkan kontainer teratas
-                    System.out.println("[TODO] Fitur Peek kontainer belum diimplementasikan.");
+                }
+                case "3": {
+                    Kontainer teratas = peek();
+                    if (teratas == null) {
+                        System.out.println("[!] Tumpukan kosong.");
+                    } else {
+                        System.out.println("Kontainer teratas:");
+                        System.out.println(teratas);
+                    }
                     break;
+                }
                 case "4":
-                    // TODO: Tampilkan seluruh isi stack dari atas ke bawah
-                    System.out.println("[TODO] Fitur tampilkan stack belum diimplementasikan.");
+                    tampilkanSemua();
                     break;
                 case "0":
                     back = true;
