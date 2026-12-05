@@ -62,7 +62,6 @@ public class TrackingBinarySearch {
         System.out.println ("   [+] Data resi berhasil ditambahkan dengan posisi terurut di indeks ke-" + indeksSisip +".");
     }
 
-    // TODO: Definisikan array/list paket terurut berdasarkan nomorResi dan method binarySearch()
 
     public static void run(Scanner scanner) {
         boolean back = false;
