@@ -30,6 +30,14 @@ public class WarehouseStack {
     private static Kontainer top = null;
     private static int size = 0;
 
+    // Data awal: dimasukkan urut K-001 sampai K-004, sehingga K-004 berada di puncak
+    static {
+        push("K-001", "Karton Packing Sedang", 120);
+        push("K-002", "Keyboard Mekanikal", 85);
+        push("K-003", "Monitor LED 24\"", 310);
+        push("K-004", "Laptop Bisnis 14\"", 260);
+    }
+
     // Push: letakkan kontainer baru di puncak tumpukan - O(1)
     private static void push(String kode, String nama, double berat) {
         Kontainer baru = new Kontainer(kode, nama, berat);

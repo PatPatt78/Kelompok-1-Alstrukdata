@@ -39,7 +39,7 @@ public class InventoryHashTable {
         put("SKU-101", "Laptop Bisnis 14\"", 25, "Rak A-01");
         put("SKU-204", "Monitor LED 24\"", 40, "Rak A-03");
         put("SKU-305", "Keyboard Mekanikal", 75, "Rak B-02");
-        put("8992761110012", "Karton Packing Sedang", 320, "Rak C-05");
+        put("SKU-406", "Karton Packing Sedang", 320, "Rak C-05");
     }
 
     // Menyamakan format SKU agar tidak terpengaruh huruf besar atau kecil
