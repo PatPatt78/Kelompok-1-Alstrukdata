@@ -24,7 +24,7 @@ public class Main {
                     CatalogBST.run(scanner);
                     break;
                 case 5:
-                    ManifestSort.run(scanner);
+                    ManifestQuickSort.run(scanner);
                     break;
                 case 6:
                     TrackingBinarySearch.run(scanner);
