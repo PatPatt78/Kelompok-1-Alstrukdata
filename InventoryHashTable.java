@@ -1,10 +1,7 @@
 import java.util.Scanner;
 
-// Program untuk mengelola stok barang di gudang menggunakan Hash Table.
-// Pencarian barang menggunakan SKU atau Barcode sebagai key.
 public class InventoryHashTable {
 
-    // Node untuk menyimpan data barang dalam Linked List
     private static class Entry {
         String sku;
         String namaBarang;
@@ -34,7 +31,6 @@ public class InventoryHashTable {
     private static int capacity = INITIAL_CAPACITY;
     private static int size = 0;
 
-    // Data awal untuk percobaan program
     static {
         put("SKU-101", "Laptop Bisnis 14\"", 25, "Rak A-01");
         put("SKU-204", "Monitor LED 24\"", 40, "Rak A-03");
@@ -42,12 +38,10 @@ public class InventoryHashTable {
         put("SKU-406", "Karton Packing Sedang", 320, "Rak C-05");
     }
 
-    // Menyamakan format SKU agar tidak terpengaruh huruf besar atau kecil
     private static String normalizeSku(String sku) {
         return sku.trim().toUpperCase();
     }
 
-    // Menghitung indeks untuk menyimpan data barang
     private static int hash(String key) {
         long hashVal = 0;
 
@@ -58,7 +52,6 @@ public class InventoryHashTable {
         return (int) (hashVal % capacity);
     }
 
-    // Memeriksa apakah suatu angka termasuk bilangan prima
     private static boolean isPrime(int n) {
         if (n <= 1) {
             return false;
@@ -81,7 +74,6 @@ public class InventoryHashTable {
         return true;
     }
 
-    // Mencari bilangan prima berikutnya untuk kapasitas baru
     private static int nextPrime(int min) {
         int candidate = (min % 2 == 0) ? min + 1 : min;
 
@@ -92,7 +84,6 @@ public class InventoryHashTable {
         return candidate;
     }
 
-    // Memperbesar ukuran Hash Table ketika data sudah cukup banyak
     private static void rehash() {
         Entry[] oldBuckets = buckets;
         int newCapacity = nextPrime(capacity * 2);
@@ -115,7 +106,6 @@ public class InventoryHashTable {
         }
     }
 
-    // Menambah barang atau memperbarui data jika SKU sudah ada
     public static boolean put(String sku, String namaBarang, int kuantitas, String lokasiRak) {
         String key = normalizeSku(sku);
         int index = hash(key);
@@ -146,7 +136,6 @@ public class InventoryHashTable {
         return true;
     }
 
-    // Mencari barang berdasarkan SKU atau Barcode
     public static Entry get(String sku) {
         String key = normalizeSku(sku);
         int index = hash(key);
@@ -164,7 +153,6 @@ public class InventoryHashTable {
         return null;
     }
 
-    // Menghapus barang dari Hash Table
     public static Entry remove(String sku) {
         String key = normalizeSku(sku);
         int index = hash(key);
@@ -194,17 +182,14 @@ public class InventoryHashTable {
         return null;
     }
 
-    // Mengambil jumlah data yang tersimpan
     public static int getSize() {
         return size;
     }
 
-    // Mengambil kapasitas Hash Table
     public static int getCapacity() {
         return capacity;
     }
 
-    // Menampilkan isi Hash Table beserta informasi collision
     private static void displayTable() {
         double loadFactor = (double) size / capacity;
         int usedBuckets = 0;
@@ -256,7 +241,6 @@ public class InventoryHashTable {
         }
     }
 
-    // Membaca input teks dan memastikan tidak kosong
     private static String bacaTeks(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -270,7 +254,6 @@ public class InventoryHashTable {
         }
     }
 
-    // Membaca jumlah stok dan memastikan nilainya tidak negatif
     private static int bacaKuantitas(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -291,7 +274,6 @@ public class InventoryHashTable {
         }
     }
 
-    // Menu untuk mengelola data barang
     public static void run(Scanner scanner) {
         boolean back = false;
 

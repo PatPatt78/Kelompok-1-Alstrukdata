@@ -1,16 +1,12 @@
 import java.util.Scanner;
 
-// Mengatur tumpukan barang/kontainer vertikal di ruang simpan gudang utama.
-// Implementasi manual struktur data Stack (LIFO - Last-In, First-Out).
-// JANGAN ubah nama class `WarehouseStack` dan signature `public static void run(Scanner scanner)`.
 public class WarehouseStack {
 
-    // Node/Kontainer pada stack (linked list)
     private static class Kontainer {
         String kodeKontainer;
         String namaBarang;
         double beratKg;
-        Kontainer next; // kontainer di bawahnya
+        Kontainer next;
 
         Kontainer(String kodeKontainer, String namaBarang, double beratKg) {
             this.kodeKontainer = kodeKontainer;
@@ -26,11 +22,9 @@ public class WarehouseStack {
         }
     }
 
-    // Puncak tumpukan dan jumlah elemen
     private static Kontainer top = null;
     private static int size = 0;
 
-    // Data awal: dimasukkan urut K-001 sampai K-004, sehingga K-004 berada di puncak
     static {
         push("K-001", "Karton Packing Sedang", 120);
         push("K-002", "Keyboard Mekanikal", 85);
@@ -38,7 +32,6 @@ public class WarehouseStack {
         push("K-004", "Laptop Bisnis 14\"", 260);
     }
 
-    // Push: letakkan kontainer baru di puncak tumpukan - O(1)
     private static void push(String kode, String nama, double berat) {
         Kontainer baru = new Kontainer(kode, nama, berat);
         baru.next = top;
@@ -46,7 +39,6 @@ public class WarehouseStack {
         size++;
     }
 
-    // Pop: ambil kontainer teratas, mengembalikan null jika kosong - O(1)
     private static Kontainer pop() {
         if (isEmpty()) {
             return null;
@@ -58,7 +50,6 @@ public class WarehouseStack {
         return diambil;
     }
 
-    // Peek: lihat kontainer teratas tanpa mengambilnya - O(1)
     private static Kontainer peek() {
         return top;
     }
@@ -67,7 +58,6 @@ public class WarehouseStack {
         return top == null;
     }
 
-    // Tampilkan seluruh isi stack dari atas ke bawah
     private static void tampilkanSemua() {
         if (isEmpty()) {
             System.out.println("Tumpukan kosong.");
@@ -87,7 +77,6 @@ public class WarehouseStack {
         System.out.printf("Total berat tumpukan: %.0f kg%n", totalBerat);
     }
 
-    // Membaca string tidak kosong
     private static String bacaTeks(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -99,7 +88,6 @@ public class WarehouseStack {
         }
     }
 
-    // Membaca berat (angka > 0), menerima koma atau titik sebagai pemisah desimal
     private static double bacaBerat(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -169,7 +157,6 @@ public class WarehouseStack {
         }
     }
 
-    // Untuk keperluan test run
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             run(scanner);

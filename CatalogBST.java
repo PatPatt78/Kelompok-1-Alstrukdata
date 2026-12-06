@@ -5,7 +5,6 @@ import java.util.Locale;
 
 public class CatalogBST {
 
-    // Format angka agar harga besar tidak tampil dalam notasi ilmiah.
     static final DecimalFormat FORMAT_HARGA = new DecimalFormat(
             "#,##0.##", DecimalFormatSymbols.getInstance(Locale.forLanguageTag("id-ID")));
 
@@ -13,7 +12,6 @@ public class CatalogBST {
         return FORMAT_HARGA.format(harga);
     }
 
-    // Struktur Node BST
     static class BSTNode {
         String namaBarang;
         double harga;
@@ -28,7 +26,13 @@ public class CatalogBST {
 
     static BSTNode root = null;
 
-    // Membaca angka dan menolak nilai nol atau negatif.
+    static {
+        root = insert(root, "Laptop Bisnis 14\"", 12500000);
+        root = insert(root, "Monitor LED 24\"", 1850000);
+        root = insert(root, "Keyboard Mekanikal", 650000);
+        root = insert(root, "Karton Packing Sedang", 15000);
+    }
+
     static double inputAngka(Scanner scanner, String pesan) {
         while (true) {
             try {
@@ -44,7 +48,6 @@ public class CatalogBST {
         }
     }
 
-    // Insert BST. Harga kembar tetap diterima dan ditempatkan di kanan.
     static BSTNode insert(BSTNode node, String nama, double harga) {
         if (node == null) {
             return new BSTNode(nama, harga);
@@ -52,14 +55,13 @@ public class CatalogBST {
 
         if (harga < node.harga) {
             node.left = insert(node.left, nama, harga);
-        } else { // harga >= node.harga, termasuk harga yang sama
+        } else {
             node.right = insert(node.right, nama, harga);
         }
 
         return node;
     }
 
-    // In-Order Traversal
     static void inOrder(BSTNode node) {
         if (node != null) {
             inOrder(node.left);
@@ -69,7 +71,6 @@ public class CatalogBST {
         }
     }
 
-    // Search barang berdasarkan nilai
     static BSTNode search(BSTNode node, double harga) {
         if (node == null || node.harga == harga) {
             return node;
@@ -82,9 +83,9 @@ public class CatalogBST {
         }
     }
 
-    // Filter rentang harga/bobot
     static void filterRange(BSTNode node, double min, double max) {
-        if (node == null) return;
+        if (node == null)
+            return;
 
         if (node.harga >= min) {
             filterRange(node.left, min, max);
@@ -100,7 +101,6 @@ public class CatalogBST {
         }
     }
 
-    // Mencari node terkecil
     static BSTNode minValue(BSTNode node) {
         while (node.left != null) {
             node = node.left;
@@ -108,20 +108,20 @@ public class CatalogBST {
         return node;
     }
 
-    // Delete BST: menghapus satu barang dengan harga yang dicari.
     static BSTNode delete(BSTNode node, double harga) {
-        if (node == null) return null;
+        if (node == null)
+            return null;
 
         if (harga < node.harga) {
             node.left = delete(node.left, harga);
         } else if (harga > node.harga) {
             node.right = delete(node.right, harga);
         } else {
-            // Kasus 0 anak atau 1 anak
-            if (node.left == null) return node.right;
-            if (node.right == null) return node.left;
+            if (node.left == null)
+                return node.right;
+            if (node.right == null)
+                return node.left;
 
-            // Kasus 2 anak
             BSTNode pengganti = minValue(node.right);
             node.namaBarang = pengganti.namaBarang;
             node.harga = pengganti.harga;
@@ -226,7 +226,6 @@ public class CatalogBST {
         }
     }
 
-    // Untuk test run
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             run(scanner);

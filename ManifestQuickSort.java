@@ -4,15 +4,10 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
-// Mengurutkan manifest pengiriman menggunakan algoritma Quick Sort.
-// Urutan: Express lebih dahulu, kemudian Reguler.
-// Jika layanan sama, deadline yang paling dekat didahulukan.
 public class ManifestQuickSort {
 
-    private static final DateTimeFormatter FORMAT_TANGGAL =
-            DateTimeFormatter.ofPattern("dd-MM-uuuu");
+    private static final DateTimeFormatter FORMAT_TANGGAL = DateTimeFormatter.ofPattern("dd-MM-uuuu");
 
-    // Data paket dalam manifest pengiriman.
     private static class Paket {
         String nomorResi;
         String namaBarang;
@@ -20,7 +15,7 @@ public class ManifestQuickSort {
         LocalDate deadline;
 
         Paket(String nomorResi, String namaBarang,
-              String layanan, LocalDate deadline) {
+                String layanan, LocalDate deadline) {
             this.nomorResi = nomorResi;
             this.namaBarang = namaBarang;
             this.layanan = layanan;
@@ -28,10 +23,8 @@ public class ManifestQuickSort {
         }
     }
 
-    // Penyimpanan data manifest.
     private static ArrayList<Paket> manifest = new ArrayList<>();
 
-    // Data awal untuk percobaan program.
     static {
         manifest.add(new Paket("RS001", "Laptop", "Reguler",
                 LocalDate.of(2026, 12, 10)));
@@ -46,19 +39,15 @@ public class ManifestQuickSort {
                 LocalDate.of(2026, 12, 6)));
     }
 
-    // Menentukan prioritas layanan.
-    // Express = 0, Reguler = 1.
     private static int prioritasLayanan(String layanan) {
         return layanan.equalsIgnoreCase("Express") ? 0 : 1;
     }
 
-    // Membandingkan paket berdasarkan layanan dan deadline.
     private static int bandingkanPaket(Paket a, Paket b) {
 
         int hasilPrioritas = Integer.compare(
                 prioritasLayanan(a.layanan),
-                prioritasLayanan(b.layanan)
-        );
+                prioritasLayanan(b.layanan));
 
         if (hasilPrioritas != 0) {
             return hasilPrioritas;
@@ -67,7 +56,6 @@ public class ManifestQuickSort {
         return a.deadline.compareTo(b.deadline);
     }
 
-    // Proses partisi menggunakan elemen terakhir sebagai pivot.
     private static int partition(int low, int high) {
 
         Paket pivot = manifest.get(high);
@@ -92,7 +80,6 @@ public class ManifestQuickSort {
         return i + 1;
     }
 
-    // Implementasi algoritma Quick Sort secara rekursif.
     private static void quickSort(int low, int high) {
 
         if (low < high) {
@@ -104,7 +91,6 @@ public class ManifestQuickSort {
         }
     }
 
-    // Menjalankan pengurutan manifest.
     private static void urutkanManifest() {
 
         if (manifest.size() > 1) {
@@ -112,7 +98,6 @@ public class ManifestQuickSort {
         }
     }
 
-    // Menampilkan seluruh data manifest.
     private static void tampilkanManifest() {
 
         System.out.println("\n========== DAFTAR MANIFEST PENGIRIMAN ==========");
@@ -143,7 +128,6 @@ public class ManifestQuickSort {
         System.out.println("Total paket: " + manifest.size());
     }
 
-    // Membaca input teks dan memastikan tidak kosong.
     private static String bacaTeks(Scanner scanner, String prompt) {
 
         while (true) {
@@ -159,7 +143,6 @@ public class ManifestQuickSort {
         }
     }
 
-    // Memeriksa nomor resi agar tidak duplikat.
     private static boolean resiSudahAda(String nomorResi) {
 
         for (Paket p : manifest) {
@@ -172,7 +155,6 @@ public class ManifestQuickSort {
         return false;
     }
 
-    // Membaca jenis layanan.
     private static String bacaLayanan(Scanner scanner) {
 
         while (true) {
@@ -192,7 +174,6 @@ public class ManifestQuickSort {
         }
     }
 
-    // Membaca tanggal deadline.
     private static LocalDate bacaDeadline(Scanner scanner) {
 
         while (true) {
@@ -206,20 +187,17 @@ public class ManifestQuickSort {
             } catch (DateTimeParseException e) {
 
                 System.out.println(
-                        "[!] Format tanggal salah. Contoh: 10-12-2026."
-                );
+                        "[!] Format tanggal salah. Contoh: 10-12-2026.");
             }
         }
     }
 
-    // Menambahkan paket baru ke manifest.
     private static void tambahPaket(Scanner scanner) {
 
         System.out.println("\n--- TAMBAH PAKET ---");
 
         String nomorResi = bacaTeks(
-                scanner, "Nomor Resi    : "
-        );
+                scanner, "Nomor Resi    : ");
 
         if (resiSudahAda(nomorResi)) {
             System.out.println("[!] Nomor resi sudah terdaftar.");
@@ -227,8 +205,7 @@ public class ManifestQuickSort {
         }
 
         String namaBarang = bacaTeks(
-                scanner, "Nama Barang   : "
-        );
+                scanner, "Nama Barang   : ");
 
         String layanan = bacaLayanan(scanner);
 
@@ -238,13 +215,11 @@ public class ManifestQuickSort {
                 nomorResi.toUpperCase(),
                 namaBarang,
                 layanan,
-                deadline
-        ));
+                deadline));
 
         System.out.println("[OK] Paket berhasil ditambahkan.");
     }
 
-    // Menu utama modul Quick Sort.
     public static void run(Scanner scanner) {
 
         boolean back = false;
@@ -276,20 +251,17 @@ public class ManifestQuickSort {
                     if (manifest.isEmpty()) {
 
                         System.out.println(
-                                "[!] Manifest kosong, tidak ada data untuk diurutkan."
-                        );
+                                "[!] Manifest kosong, tidak ada data untuk diurutkan.");
 
                     } else {
 
                         urutkanManifest();
 
                         System.out.println(
-                                "[OK] Manifest berhasil diurutkan menggunakan Quick Sort."
-                        );
+                                "[OK] Manifest berhasil diurutkan menggunakan Quick Sort.");
 
                         System.out.println(
-                                "[Info] Express didahulukan, kemudian deadline terdekat."
-                        );
+                                "[Info] Express didahulukan, kemudian deadline terdekat.");
 
                         tampilkanManifest();
                     }
@@ -306,7 +278,6 @@ public class ManifestQuickSort {
         }
     }
 
-    // Untuk pengujian modul secara terpisah.
     public static void main(String[] args) {
 
         try (Scanner scanner = new Scanner(System.in)) {
