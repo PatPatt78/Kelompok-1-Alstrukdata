@@ -17,8 +17,8 @@ public class WarehouseStack {
 
         @Override
         public String toString() {
-            return String.format("Kode: %s | Barang: %s | Berat: %.0f kg",
-                    kodeKontainer, namaBarang, beratKg);
+            return String.format("Kode: %s | Barang: %s | Berat: %s kg",
+                    kodeKontainer, namaBarang, formatBerat(beratKg));
         }
     }
 
@@ -58,6 +58,14 @@ public class WarehouseStack {
         return top == null;
     }
 
+    private static String formatBerat(double berat) {
+        if (berat == Math.floor(berat)) {
+            return String.format("%.0f", berat);
+        }
+        return java.math.BigDecimal.valueOf(berat).stripTrailingZeros()
+                .toPlainString().replace('.', ',');
+    }
+
     private static void tampilkanSemua() {
         if (isEmpty()) {
             System.out.println("Tumpukan kosong.");
@@ -74,7 +82,7 @@ public class WarehouseStack {
             current = current.next;
             posisi++;
         }
-        System.out.printf("Total berat tumpukan: %.0f kg%n", totalBerat);
+        System.out.println("Total berat tumpukan: " + formatBerat(totalBerat) + " kg");
     }
 
     private static String bacaTeks(Scanner scanner, String prompt) {
