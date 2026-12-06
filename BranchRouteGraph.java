@@ -104,7 +104,9 @@ public class BranchRouteGraph {
         if (updated) {
             System.out.println("[i] Jalur sudah ada; jaraknya diperbarui menjadi " + distance + " km.");
         } else {
-            System.out.println("[+] Jalur " + from.trim() + " <-> " + to.trim()
+            Branch fromBranch = GRAPH.findBranch(from);
+            Branch toBranch = GRAPH.findBranch(to);
+            System.out.println("[+] Jalur " + fromBranch.name + " <-> " + toBranch.name
                     + " ditambahkan (" + distance + " km).");
         }
     }
@@ -231,6 +233,9 @@ public class BranchRouteGraph {
         private boolean addRoute(String fromName, String toName, int distance) {
             String fromKey = normalize(fromName);
             String toKey = normalize(toName);
+            if (fromKey.equals(toKey)) {
+                throw new IllegalArgumentException("Cabang asal dan tujuan harus berbeda.");
+            }
             Branch from = branches.get(fromKey);
             Branch to = branches.get(toKey);
             if (from == null) {
@@ -269,33 +274,65 @@ public class BranchRouteGraph {
         }
 
         private List<String> findPath(String start, String destination, boolean breadthFirst) {
-            ArrayDeque<String> pending = new ArrayDeque<>();
+            return breadthFirst ? findPathBfs(start, destination) : findPathDfs(start, destination);
+        }
+
+        private List<String> findPathBfs(String start, String destination) {
+            ArrayDeque<String> queue = new ArrayDeque<>();
             Set<String> visited = new HashSet<>();
             Map<String, String> previous = new HashMap<>();
-            pending.add(start);
+            queue.addLast(start);
             visited.add(start);
 
-            while (!pending.isEmpty()) {
-                String current = breadthFirst ? pending.removeFirst() : pending.removeLast();
+            while (!queue.isEmpty()) {
+                String current = queue.removeFirst();
                 if (current.equals(destination)) {
-                    break;
+                    return reconstructPath(destination, previous);
                 }
 
-                List<String> neighbors = new ArrayList<>(branches.get(current).neighbors.keySet());
-                if (!breadthFirst) {
-                    Collections.reverse(neighbors);
-                }
-                for (String neighbor : neighbors) {
+                for (String neighbor : branches.get(current).neighbors.keySet()) {
                     if (visited.add(neighbor)) {
                         previous.put(neighbor, current);
-                        pending.addLast(neighbor);
+                        queue.addLast(neighbor);
                     }
                 }
             }
+            return null;
+        }
 
-            if (!visited.contains(destination)) {
-                return null;
+        private List<String> findPathDfs(String start, String destination) {
+            // Track parent alongside each node and mark visited on pop so DFS explores deep branches first.
+            ArrayDeque<String[]> stack = new ArrayDeque<>();
+            Set<String> visited = new HashSet<>();
+            Map<String, String> previous = new HashMap<>();
+            stack.push(new String[] { start, null });
+
+            while (!stack.isEmpty()) {
+                String[] entry = stack.pop();
+                String current = entry[0];
+                String parent = entry[1];
+                if (!visited.add(current)) {
+                    continue;
+                }
+                if (parent != null) {
+                    previous.put(current, parent);
+                }
+                if (current.equals(destination)) {
+                    return reconstructPath(destination, previous);
+                }
+
+                List<String> neighbors = new ArrayList<>(branches.get(current).neighbors.keySet());
+                Collections.reverse(neighbors);
+                for (String neighbor : neighbors) {
+                    if (!visited.contains(neighbor)) {
+                        stack.push(new String[] { neighbor, current });
+                    }
+                }
             }
+            return null;
+        }
+
+        private List<String> reconstructPath(String destination, Map<String, String> previous) {
             List<String> path = new ArrayList<>();
             for (String current = destination; current != null; current = previous.get(current)) {
                 path.add(current);
