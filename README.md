@@ -2,7 +2,7 @@
 
 Aplikasi console berbasis Java untuk mengelola alur distribusi logistik, antrian truk di loading dock, penyimpanan kontainer gudang, pencarian stok inventaris, katalog barang, pengurutan & pelacakan manifest pengiriman, serta optimasi rute antar-cabang.
 
-## Daftar Fitur & Pembagian Tugas (7 Modul)
+## Daftar Fitur
 
 | No | Algoritma / Struktur Data | Nama File | Deskripsi Singkat | Penanggung Jawab |
 |----|---------------------------|-----------|-------------------|------------------|
@@ -16,7 +16,7 @@ Aplikasi console berbasis Java untuk mengelola alur distribusi logistik, antrian
 
 ## Cara Menjalankan Program
 
-Pastikan JDK sudah terpasang, lalu jalankan di folder project:
+Pastikan JDK sudah terpasang, lalu jalankan command berikut lewat Terminal:
 
 ```bash
 javac *.java
