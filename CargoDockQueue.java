@@ -1,10 +1,7 @@
 import java.util.Scanner;
 
-// Mengelola antrian truk kargo yang tiba di loading dock gudang secara adil.
-// Implementasi manual menggunakan Singly Linked List (front & rear pointer).
 public class CargoDockQueue {
 
-    // Node yang merepresentasikan satu truk kargo dalam antrian.
     private static class TruckNode {
         int queueNumber;
         String plateNumber;
@@ -26,12 +23,10 @@ public class CargoDockQueue {
     private static int nextQueueNumber = 1;
 
     static {
-        // Data awal contoh agar antrian bisa langsung dilihat saat demo
-        enqueue("B 9012 TX", "Elektronik", "Budi");
-        enqueue("D 4421 KRG", "Bahan Pangan", "Andi");
+        enqueue("B 9012 TX", "Laptop, Monitor", "Budi");
+        enqueue("D 4421 KRG", "Keyboard, Karton", "Andi");
     }
 
-    // Menambahkan truk baru ke belakang antrian
     public static void enqueue(String plateNumber, String cargoType, String driverName) {
         TruckNode newNode = new TruckNode(nextQueueNumber++, plateNumber, cargoType, driverName);
         if (rear == null) {
@@ -44,7 +39,6 @@ public class CargoDockQueue {
         size++;
     }
 
-    // Memproses & mengeluarkan truk paling depan dari antrian
     public static TruckNode dequeue() {
         if (isEmpty()) {
             return null;
@@ -59,7 +53,6 @@ public class CargoDockQueue {
         return served;
     }
 
-    // Melihat truk paling depan tanpa mengeluarkannya dari antrian
     public static TruckNode peek() {
         return front;
     }
@@ -145,7 +138,6 @@ public class CargoDockQueue {
         }
     }
 
-    // Untuk keperluan test run
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             run(scanner);
