@@ -1,29 +1,36 @@
-# Kelompok 1 — Sistem Logistik & Gudang Pintar (Smart Warehouse & Logistics Management)
+# KELOMPOK 1 — SISTEM LOGISTIK & GUDANG PINTAR
+### *Smart Warehouse & Logistics Management Engine (Java CLI)*
 
-Aplikasi console berbasis Java untuk mengelola alur distribusi logistik, antrian truk di loading dock, penyimpanan kontainer gudang, pencarian stok inventaris, katalog barang, pengurutan & pelacakan manifest pengiriman, serta optimasi rute antar-cabang.
+> **Dari gerbang loading dock hingga pelacakan resi berkecepatan logaritmis — setiap truk, setiap kontainer, setiap SKU, dan setiap pengiriman dikendalikan oleh struktur data yang dibangun dari nol.**
 
-## Daftar Fitur
+Aplikasi console berbasis Java  yang menyatukan **6 struktur data & algoritma fundamental** dalam satu pusat kendali operasional gudang dan distribusi logistik.
 
-| No | Algoritma / Struktur Data | Nama File | Deskripsi Singkat | Penanggung Jawab |
-|----|---------------------------|-----------|-------------------|------------------|
-| 1 | **Queue (FIFO)** | `CargoDockQueue.java` | Antrian truk kargo di loading dock | Akhdan |
-| 2 | **Stack (LIFO)** | `WarehouseStack.java` | Tumpukan kontainer/barang di gudang utama | Halim |
-| 3 | **Hash Table** | `InventoryHashTable.java` | Database stok barang | Yonan |
-| 4 | **Binary Search Tree (BST)** | `CatalogBST.java` | Hirarki katalog barang (harga/bobot) & in-order traversal | Indah |
-| 5 | **Quick Sort** | `ManifestQuickSort.java` | Pengurutan manifest pengiriman (deadline / Express-Reguler) | Intan |
-| 6 | **Binary Search** | `TrackingBinarySearch.java` | Pencarian nomor resi / ID paket pada manifest terurut | Fathur |
-| 7 | **Graph (MST & BFS/DFS)** | `BranchRouteGraph.java` | Rute distribusi antar-cabang (MST Prim/Kruskal) & cek jalur (BFS/DFS) | Damar |
+---
+
+## Tim & Pembagian Modul
+
+| No | File | Struktur Data / Algoritma | Peran dalam Sistem | Penanggung Jawab |
+|----|------|---------------------------|--------------------|------------------|
+| 1 | [`CargoDockQueue.java`](CargoDockQueue.java) | **Queue (FIFO)** | Mengatur antrian truk kargo yang tiba di loading dock secara adil | **Damar** |
+| 2 | [`WarehouseStack.java`](WarehouseStack.java) | **Stack (LIFO)** | Mengelola tumpukan kontainer & barang vertikal di gudang utama | **Halim** |
+| 3 | [`InventoryHashTable.java`](InventoryHashTable.java) | **Hash Table** | Database stok barang berbasis SKU / barcode dengan akses instan *O(1)* | **Yonan** |
+| 4 | [`CatalogBST.java`](CatalogBST.java) | **Binary Search Tree** | Menata hirarki katalog barang berdasarkan harga/bobot & traversal terurut | **Indah** |
+| 5 | [`ManifestQuickSort.java`](ManifestQuickSort.java) | **Quick Sort** | Mengurutkan manifest pengiriman berdasarkan prioritas Express/Reguler & deadline | **Intan** |
+| 6 | [`TrackingBinarySearch.java`](TrackingBinarySearch.java) | **Binary Search** | Melacak nomor resi / ID paket pada manifest terurut dalam *O(log n)* | **Fathur** |
+| 7 | [`Main.java`](Main.java) | **Main Controller** | Pusat kendali terpadu & antarmuka utama yang menghubungkan seluruh modul | **Akhdan** |
+
+---
 
 ## Cara Menjalankan Program
 
-Pastikan JDK sudah terpasang, lalu jalankan command berikut lewat Terminal:
+Pastikan **Java Development Kit (JDK)** sudah terpasang di sistem Anda, lalu kompilasi dan jalankan seluruh modul melalui terminal:
 
 ```bash
 javac *.java
 java Main
 ```
 
-Untuk menguji fitur masing-masing secara mandiri sebelum digabungkan, setiap file template juga menyediakan `main` sendiri:
+Ingin menguji satu modul secara terpisah? Setiap file fitur juga dilengkapi `main` sendiri untuk pengujian mandiri:
 
 ```bash
 javac NamaFile.java
