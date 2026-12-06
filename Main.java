@@ -56,8 +56,6 @@ public class Main {
         System.out.println("0. Keluar");
     }
 
-    // Membaca input bilangan bulat dengan validasi agar program tidak crash
-    // jika pengguna memasukkan huruf atau karakter non-angka.
     static int readInt(Scanner scanner, String prompt) {
         while (true) {
             System.out.print(prompt);
